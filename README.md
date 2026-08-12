@@ -59,12 +59,10 @@ def length_of_longest_substring(s):
 def next_permutation(nums):
     n = len(nums)
 
-    # 1. Find the first decreasing element from the right
     i = n - 2
     while i >= 0 and nums[i] >= nums[i + 1]:
         i -= 1
-
-    # 2. If a next permutation exists
+        
     if i >= 0:
         # Find the smallest element greater than nums[i]
         j = n - 1
@@ -73,7 +71,6 @@ def next_permutation(nums):
 
         nums[i], nums[j] = nums[j], nums[i]
 
-    # 3. Reverse the suffix
     left, right = i + 1, n - 1
     while left < right:
         nums[left], nums[right] = nums[right], nums[left]
